@@ -30,7 +30,7 @@ const apiClient = axios.create({
   baseURL:
     runtimeApiBaseUrl ||
     import.meta.env.VITE_API_BASE_URL ||
-    "https://api.abdusebur.com",
+    "https://chatgpt-clone-yiyl.onrender.com/api",
   timeout: 10000,
   headers: {
     "Content-Type": "application/json",
