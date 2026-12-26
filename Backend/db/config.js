@@ -13,19 +13,19 @@ const allowPublicKeyRetrieval =
 
 // Database connection pool
 export const db = mysql.createPool({
-  host: dbHost,
-  port: process.env.DB_PORT ? Number(process.env.DB_PORT) : 3306,
-  user: process.env.DB_USER || "forumAdmin",
-  password: process.env.DB_PASSWORD || process.env.DB_PASS || "",
-  database: process.env.DB_NAME || "forum",
-  allowPublicKeyRetrieval,
-  ...(useSsl
-    ? {
-        ssl: {
-          rejectUnauthorized: process.env.DB_SSL_REJECT_UNAUTHORIZED !== "false",
-        },
-      }
-    : {}),
+  host: process.env.DB_HOST,
+  user: process.env.DB_USER,
+  password: process.env.DB_PASSWORD,
+  database: process.env.DB_NAME,
+  port: Number(process.env.DB_PORT || 4000),
+
+  ssl: {
+    minVersion: 'TLSv1.2'
+  },
+
+  waitForConnections: true,
+  connectionLimit: 10,
+  queueLimit: 0
 });
 
 const ensureParams = params => {

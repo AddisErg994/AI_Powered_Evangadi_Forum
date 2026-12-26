@@ -24,7 +24,10 @@ app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
 // Health check
 app.get('/health', (req, res) => {
-  res.json({ status: 'ok', timestamp: new Date() });
+  res.status(200).json({ 
+    status: 'ok', 
+    message: "AI Powered Evangadi Forum backend is running",
+    timestamp: new Date() });
 });
 
 app.use('/api', mainRouter);
@@ -43,7 +46,7 @@ const startServer = async () => {
     // Run safe schema migrations
     await runSchemaMigrations();
 
-    app.listen(port, err => {
+    app.listen(port, '0.0.0.0', err => {
       if (err) {
         console.error('Failed to start the server:', err.message);
         process.exit(1);
